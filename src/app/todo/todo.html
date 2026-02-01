@@ -1,0 +1,36 @@
+<h1>Todo App</h1>
+
+<div class="input-container">
+  <input
+    type="text"
+    placeholder="Enter a task"
+    [(ngModel)]="newTodo"
+    (keyup.enter)="addTodo()"
+  />
+  <button (click)="addTodo()">Add</button>
+</div>
+
+<ul>
+  <li *ngFor="let todo of todos">
+    <input type="checkbox" [(ngModel)]="todo.completed" />
+
+    <span [style.textDecoration]="todo.completed ? 'line-through' : 'none'">
+      {{ todo.title }}
+    </span>
+
+    <button (click)="askDelete(todo.id)">❌</button>
+  </li>
+</ul>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-backdrop" *ngIf="todoToDeleteId !== null">
+  <div class="modal">
+    <h3>Delete Task</h3>
+    <p>Are you sure you want to delete this task?</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="cancelDelete()">Cancel</button>
+      <button class="btn-delete" (click)="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
